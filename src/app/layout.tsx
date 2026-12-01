@@ -336,17 +336,37 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
             The mockup has only the top bar, and the top bar scrolls away: on
             a page this long, someone who reads to the end has no way in
-            without going back up. So the band stays — but quiet, on the
-            deeper ground between two hairlines, because the footer below it
-            is a third ground again and three loud blocks in a row is how a
-            page stops having an ending.
+            without going back up. So the band stays — but quiet, on its own
+            ground between two hairlines, because the footer below it is a
+            third ground again and three loud blocks in a row is how a page
+            stops having an ending.
+
+            IT WAS `bg-surface` UNTIL 2026-12-01, AND THAT IS THE SAME VALUE
+            AS THE FOOTER: `.deep-panel` is `--color-navy` #121636 and so is
+            `--color-surface`. The "third ground" the line above promises did
+            not exist — the band and the footer were one #121636 block with a
+            1.35:1 hairline somewhere in it, and they read as a single dark
+            mass with the page's starfield stopping for no visible reason.
+            `paper` #171C42 is this site's CARD ground (see the token note in
+            globals.css: on a dark site `cream` is the PAGE and `paper` is the
+            CARD), so the band is now a surface rather than a repeat of the
+            footer.
+
+            The hairlines carry the rest. The two grounds either side of this
+            band are 1.17:1 and 1.07:1 away from it — this palette has no
+            tonal step big enough to draw an edge on its own, which is why
+            swapping the fill alone would have changed nothing anyone could
+            see. `line-strong` #606AAA is 3.23:1 on it, and globals.css
+            already reserves that token for exactly this: `line` and `line-2`
+            are 1.35-2.12 and documented as decoration, `line-strong` for a
+            boundary that has to be read.
 
             There is no MARQUEE here. The sibling this was built from runs its
             phrases past on a loop; that is its device, and the whole point of
             eleven domains serving one catalogue is that a reader comparing
             two of them does not meet the same block twice. */}
         {SUBSCRIBE_ENABLED && (
-          <section className="mt-[110px] border-y border-line bg-surface" aria-label="Newsletter">
+          <section className="mt-[110px] border-y border-line-strong bg-paper" aria-label="Newsletter">
             <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 py-14 sm:px-[22px] md:grid-cols-2">
               <div className="min-w-0">
                 <span className="font-mono mb-3 block text-[12.5px] uppercase tracking-[0.14em] text-accent">
