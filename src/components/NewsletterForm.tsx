@@ -171,7 +171,7 @@ export default function NewsletterForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={COPY.newsletter.placeholder}
-            aria-label={COPY.newsletter.placeholder}
+            aria-label={COPY.newsletter.emailLabel}
             autoComplete="email"
             // 48px in BOTH tones. `compact` means "no intro", not "small":
             // the sibling sites shrink the field to 42px for a header pill,
