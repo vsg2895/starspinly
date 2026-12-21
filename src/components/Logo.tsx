@@ -25,11 +25,24 @@ import Link from 'next/link'
  * `taglineClassName` lets a caller hide the tagline where the header runs out
  * of room, rather than shipping a second, shorter logo.
  */
+/*
+ * The line under the wordmark, overridable from the admin.
+ *
+ * A DEFAULT rather than a required prop: Logo is rendered twice in the layout
+ * (header and footer) and the two must never drift, and a site whose admin has
+ * set nothing — or whose copy endpoint was unreachable — has to go on showing
+ * this exact string. `tagline={undefined}` therefore lands here, which is what
+ * the layout passes when the field is unset.
+ */
+const DEFAULT_TAGLINE = 'Casinos charted'
+
 export default function Logo({
   className = '',
   taglineClassName = '',
   onDark = false,
+  tagline = DEFAULT_TAGLINE,
 }: {
+  tagline?: string
   className?: string
   taglineClassName?: string
   onDark?: boolean
@@ -65,7 +78,7 @@ export default function Logo({
           <i className="font-mono ml-[3px] text-[12px] font-medium not-italic tracking-normal text-muted">.com</i>
         </span>
         <span className={`font-mono mt-[6px] text-[11px] uppercase tracking-[0.1em] text-muted ${taglineClassName}`.trim()}>
-          Casinos charted
+          {tagline}
         </span>
         {/* The link's name is its visible text plus this — no aria-label that
             could disagree with what is on screen. */}
