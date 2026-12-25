@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { collectDeviceReport } from '@/lib/deviceReport'
 import { COPY } from '@/constants/copy'
-import CountrySelect from '@/components/CountrySelect'
+import CountrySelect, { PICKER_PAD } from '@/components/CountrySelect'
 import { useSiteCopy } from '@/components/SiteCopy'
 import { useToast } from '@/components/ToastProvider'
 import { isValidEmail } from '@/lib/email'
@@ -174,44 +174,47 @@ export default function NewsletterForm({
               pointerEvents: 'none',
             }}
           />
-          {/* The country picker: optional, preselected from the visitor's own
-              address, and sitting before the field so it can be ignored without
-              being in the way of the one thing the form needs. It inherits this
-              form's own text colour rather than carrying one of its own. */}
-          <CountrySelect value={country} onChange={setCountry} className="w-full sm:w-[4.75rem]" />
 
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
-            aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
-            autoComplete="email"
-            // 48px in BOTH tones. `compact` means "no intro", not "small":
-            // the sibling sites shrink the field to 42px for a header pill,
-            // and 42px is under the 44px tap target.
-            //
-            // On the BAND the field is a warm cream (#FFF6E0) rather than
-            // white: it has to separate from gold, and white on gold is the
-            // one pairing that does not. Its focus ring is the page ink drawn
-            // OUTSIDE the box, because a border change would be invisible
-            // against the ink border it already has.
-            // `flex-1` IS BREAKPOINT-PREFIXED, and that is load-bearing.
-            // The band form is `flex-col` on a phone and only becomes a row
-            // further up. `flex-1` is `flex: 1 1 0%`, and flex-basis applies
-            // to the MAIN axis — so in column mode it zeroed the field's
-            // HEIGHT, and the `h-12` beside it lost: the subscribe field
-            // shipped 22.5px tall on a phone, half its size and half the tap
-            // target. In row mode it is still needed, or `w-full` takes the
-            // whole line and pushes the key out. So it applies only from the
-            // width the form actually becomes a row.
-            className={
-              onBar
-                ? 'h-11 w-full min-w-0 flex-1 border-0 bg-transparent px-3.5 text-[14.5px] text-ink placeholder:text-muted focus:outline-none'
-                : 'h-14 w-full min-w-0 sm:flex-1 rounded border-[1.5px] border-brand-ink bg-[#fff6e0] px-[18px] text-base text-brand-ink placeholder:text-[#7a5c1a] focus:outline-3 focus:outline-offset-1 focus:outline-brand-ink'
-            }
-          />
+          {/* The country picker sits INSIDE this field, so the field
+              keeps its own border and the picker is not a stray control
+              floating beside it. The wrapper mirrors the width the field
+              carries, so the row lays out exactly as it did. */}
+          <span className="relative flex items-center w-full">
+            <CountrySelect value={country} onChange={setCountry} />
+            <input
+                        type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
+              aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
+              autoComplete="email"
+              // 48px in BOTH tones. `compact` means "no intro", not "small":
+              // the sibling sites shrink the field to 42px for a header pill,
+              // and 42px is under the 44px tap target.
+              //
+              // On the BAND the field is a warm cream (#FFF6E0) rather than
+              // white: it has to separate from gold, and white on gold is the
+              // one pairing that does not. Its focus ring is the page ink drawn
+              // OUTSIDE the box, because a border change would be invisible
+              // against the ink border it already has.
+              // `flex-1` IS BREAKPOINT-PREFIXED, and that is load-bearing.
+              // The band form is `flex-col` on a phone and only becomes a row
+              // further up. `flex-1` is `flex: 1 1 0%`, and flex-basis applies
+              // to the MAIN axis — so in column mode it zeroed the field's
+              // HEIGHT, and the `h-12` beside it lost: the subscribe field
+              // shipped 22.5px tall on a phone, half its size and half the tap
+              // target. In row mode it is still needed, or `w-full` takes the
+              // whole line and pushes the key out. So it applies only from the
+              // width the form actually becomes a row.
+              className={
+                onBar
+                  ? 'h-11 w-full min-w-0 flex-1 border-0 bg-transparent px-3.5 text-[14.5px] text-ink placeholder:text-muted focus:outline-none'
+                  : 'h-14 w-full min-w-0 sm:flex-1 rounded border-[1.5px] border-brand-ink bg-[#fff6e0] px-[18px] text-base text-brand-ink placeholder:text-[#7a5c1a] focus:outline-3 focus:outline-offset-1 focus:outline-brand-ink'
+              }
+              style={{ paddingLeft: PICKER_PAD }}
+            />
+          </span>
           <button
             type="submit"
             disabled={loading}
