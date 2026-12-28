@@ -106,7 +106,7 @@ export default function SpecialOfferCard({ offer }: { offer: SpecialOffer; logo?
           <span
             className="text-[15px] leading-none tracking-[2px] text-gold"
             role="img"
-            aria-label={`${offer.rating} out of 5`}
+            aria-label={`Rated ${offer.rating} out of 5`}
           >
             {'★'.repeat(offer.rating)}
             <span className="text-line-2" aria-hidden>

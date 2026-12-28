@@ -77,7 +77,7 @@ export default function Logo({
           star<span className="text-brand">spinly</span>
           <i className="font-mono ml-[3px] text-[12px] font-medium not-italic tracking-normal text-muted">.com</i>
         </span>
-        <span className={`font-mono mt-[6px] text-[11px] uppercase tracking-[0.1em] text-muted ${taglineClassName}`.trim()}>
+        <span aria-hidden className={`font-mono mt-[6px] text-[11px] uppercase tracking-[0.1em] text-muted ${taglineClassName}`.trim()}>
           {tagline}
         </span>
         {/* The link's name is its visible text plus this — no aria-label that
